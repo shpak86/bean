@@ -53,13 +53,27 @@ Bean — это легковесный сервис для сбора, хран�
 - **GET /api/v1/scores/{token}** — получение оценки по токену
 - **GET /static/...** — раздача статических файлов (если включено)
 
+## Структура репозитория
+
+```
+bean/
+├── backend/   # Go-сервер (модуль `bean`): cmd/, internal/, go.mod
+├── client/    # Клиентский скрипт-сборщик (collector.js) и пример страницы
+├── assets/    # Примеры конфигурации (config.yaml, rules.yaml)
+└── debug/     # Локальный debug-конфиг и данные (не отслеживается git)
+```
+
+Сервер не импортирует клиентский скрипт из Go-кода — части связаны только
+через параметр конфигурации `server.static` (раздаётся по маршруту `/static/`).
+
 ## Сборка
 
 ### Server
 
 ```bash
-# Сборка
-go build -o bean cmd/bean/main.go
+# Сборка (из каталога backend)
+cd backend
+go build -o bean cmd/main.go
 
 # Запуск
 ./bean --config config.yaml
@@ -96,7 +110,7 @@ logger:
 
 server:
   address: ":8080"
-  static: "./public"
+  static: "./client"
 
 analysis:
   token: token

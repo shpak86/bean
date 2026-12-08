@@ -53,13 +53,27 @@ The service provides the following REST API endpoints:
 - **GET /api/v1/scores/{token}** — retrieve score by token
 - **GET /static/...** — serve static files (if enabled)
 
+## Repository layout
+
+```
+bean/
+├── backend/   # Go server (module `bean`): cmd/, internal/, go.mod
+├── client/    # Client-side collector script (collector.js) and example page
+├── assets/    # Example configuration (config.yaml, rules.yaml)
+└── debug/     # Local debug config and data (not tracked)
+```
+
+The server does not import the client script from Go code — the two parts are
+linked only through the `server.static` configuration path (served at `/static/`).
+
 ## Build
 
 ### Server
 
 ```bash
-# Build
-go build -o bean cmd/bean/main.go
+# Build (from the backend directory)
+cd backend
+go build -o bean cmd/main.go
 
 # Run
 ./bean --config config.yaml
@@ -96,7 +110,7 @@ logger:
 
 server:
   address: ":8080"
-  static: "./public"
+  static: "./client"
 
 analysis:
   token: token

@@ -1,2 +1,8 @@
 debug/**
 .vscode/**
+
+# Go build artifacts
+/backend/bean
+
+# Delve debug binaries
+__debug_bin*

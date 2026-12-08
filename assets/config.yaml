@@ -1,6 +1,6 @@
 server:
   address: :8080
-  static: /var/www/bean/static
+  static: /var/www/bean/client
 
 analysis:
   token: bean-session
